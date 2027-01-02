@@ -249,6 +249,10 @@ func (c *Collector) registerMetrics(meter metric.Meter) error {
 		return err
 	}
 
+	if err := registerConntrackMetrics(meter, "/proc/sys/net/netfilter"); err != nil {
+		logrus.Warnf("resourcemanager: register conntrack metrics: %v", err)
+	}
+
 	if err := c.registerHostMemoryMetrics(meter); err != nil {
 		return err
 	}
